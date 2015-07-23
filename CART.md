@@ -31,3 +31,9 @@ CART has a tendency to overfit the data.  The command below find the complexity 
 Finally, we use `prp` to plot the decision tree.  The two options, `type=2` and `extra=1`, control the appearance of the plot.
 
     prp(fit, type=2, extra=1)
+
+If you instead would like to use conditional inference trees, the following two commands should be used to generate and plot the decision tree:
+
+    library(party)
+    fit <- ctree(formula, data)
+    plot(fit, type="extended")
