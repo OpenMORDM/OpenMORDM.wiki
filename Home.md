@@ -4,7 +4,7 @@
 * [Mac OS](Mac OS Installation)
 
 ## Beginner Topics
-* Terminology
+* [Terminology](Terminology)
 * Plots
   * [3D Plot](3D Plot)
   * [Parallel Coordinates Plot](Parallel Coordinates Plot)
