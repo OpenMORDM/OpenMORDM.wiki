@@ -8,3 +8,26 @@ Immediately underneath a node is a partitioning rule, such as `Pedal.Length < 2.
 
 OpenMORDM's web visualization tree also supports conditional inference trees, which uses non-parametric statistical tests for determining the location of partitions.  This has the advantage of avoiding predictor bias and does not require pruning.
 
+### CART in R
+
+To apply CART within R, first load the `rpart` and `rpart.plot` libraries:
+
+    library(rpart)
+    library(rpart.plot)
+
+In addition to the data.frame containing the samples, we also need to construct a formula specifying the response we are predicting or classifying and the attributes used for prediction:
+
+    data <- iris
+    formula <- Species ~ Sepal.Length + Sepal.Width + Pedal.Length + Pedal.Width
+
+Next, we use the `rpart` function to generate the decision tree.  Here, we specify `method="class"` to perform categorical classification.  Other methods include `anova`, `poisson`, and `exp`. 
+
+    fit <- rpart(formula, data, method="class")
+
+CART has a tendency to overfit the data.  The command below find the complexity parameter, `CP`, that minimizes cross-validation error, `xerror`, and prunes the decision tree.
+
+    fit <- prune(fit, cp=fit$cptable[which.min(fit$cptable[,"xerror"]),"CP"])
+
+Finally, we use `prp` to plot the decision tree.  The two options, `type=2` and `extra=1`, control the appearance of the plot.
+
+    prp(fit, type=2, extra=1)
