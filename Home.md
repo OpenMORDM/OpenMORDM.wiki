@@ -19,3 +19,4 @@
   * [Patient Rule Induction Method (PRIM)](PRIM)
   * [Classification and Regression Trees (CART)](CART)
 * [Web Visualization](Web Visualization)
+* [Known Issues / Troubleshooting](Known Issues)
