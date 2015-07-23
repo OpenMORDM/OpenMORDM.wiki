@@ -1,5 +1,7 @@
 # Windows Installation
 
+This page details the steps required to install OpenMORDM on Windows.
+
 ## Prerequisite Software
 
 1. Download and install R version 3.0.2 or later [(link)](https://cran.r-project.org/bin/windows/base/)
@@ -46,7 +48,7 @@
   * `install_local("OpenMORDM")`
   * `install_local("rgl")`
 
-# Test Installation
+## Test Installation
 
 1. Within R, run
   * `library(OpenMORDM)`
