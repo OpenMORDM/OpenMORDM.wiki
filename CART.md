@@ -1,4 +1,4 @@
-Classification and Regression Trees (CART) recursively partitions the samples within a dataset.  When using CART for classification, the dataset is partitioned to predict the sample category.  For regression, the partitioning allows predicting the outcome of continuous dependent variables.  The result from CART is a decision tree, such as the one shown below for the Iris dataset:
+Classification and Regression Trees (CART) recursively partition the samples within a dataset.  When using CART for classification, the dataset is partitioned to predict the sample category.  For regression, the partitioning allows predicting the outcome of continuous dependent variables.  The result from CART is a decision tree, such as the one shown below for the Iris dataset:
 
 ![CART Decision Tree](https://github.com/dhadka/OpenMORDM/blob/wiki_images/images/CART.png)
 
