@@ -18,7 +18,7 @@ This page details the steps required to install OpenMORDM on Linux.  These instr
   * `sudo apt-get install libxml2-dev`
 
 5. Install devtools and rgl
-  * Start R
+  * Start R: `sudo R`
   * Run `install.packages("devtools")`
   * Run `install.packages("rgl")`
 
