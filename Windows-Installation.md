@@ -1,5 +1,3 @@
-# Windows Installation
-
 This page details the steps required to install OpenMORDM on Windows.
 
 ## Prerequisite Software
