@@ -1,4 +1,4 @@
 # Installation Instructions
-* [Windows](Install_Windows)
-* [Linux](Install_Linux)
-* [Mac OS](Install_Mac)
+* [Windows](Windows Installation)
+* [Linux](Linux Installation)
+* [Mac OS](Mac OS Installation)
