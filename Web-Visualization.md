@@ -23,7 +23,7 @@ Clicking on the **2D Plots** tab at the top of the webpage switches to displayin
 Each of these plots has their own plotting controls on the left portion of the screen.  In addition, by clicking one of the Download buttons, you can save the image to a PNG, SVG, or EPS format.  Note: SVG and EPS may not be available on all installations (e.g., Windows).
 
 ### Parallel Coordinates Plot
-Parallel coordinates plot display each of the 150 samples as a line running horizontally across the plot.  Where the line intersects each vertical bar indicates the value for that attribute.
+The parallel coordinates plot displays each of the 150 samples as a line running horizontally across the plot.  Where the line intersects each vertical bar indicates the value for that attribute.
 
 ![Parallel Coordinates Plot](https://github.com/dhadka/OpenMORDM/blob/wiki_images/images/parallelPlot.png)
 
