@@ -23,28 +23,24 @@ This page details the steps required to install OpenMORDM on Windows.
   * Follow the instructions for (3) for modifying the environment variable
   * The paths are typically `C:\MinGW\bin` and `C:\MinGW\msys\1.0\bin`
 
-## Setting up OpenMORDM
+7. Install devtools and rgl
+  * Start R
+  * Run `install.packages("devtools")`
+  * Run `install.packages("rgl")`
 
-1. Download the latest version of OpenMORDM as a ZIP file
+## Installing OpenMORDM
 
-2. Extract the ZIP to a folder of your choice, in this example we will extract to `C:/OpenMORDM`
+1. Start R
 
-3. Start R
-
-4. Set R's working directory to the OpenMORDM folder
-  * e.g., `setwd("C:/OpenMORDM")`
-
-5. Install devtools: `install.packages("devtools")`
-
-6. Configure R for compiling on Windows
+2. Configure R for compiling on Windows
   * `options(devtools.install.args="--force-biarch")`
 
-7. Install OpenMORDM and its dependencies:
+3. Install OpenMORDM and its dependencies:
   * `library(devtools)`
-  * `install_local("rdyncall")`
-  * `install_local("shinyRGL")`
-  * `install_local("OpenMORDM")`
-  * `install_local("rgl")`
+  * `install_github("dhadka/rdyncall")`
+  * `install_github("dhadka/shinyRGL")`
+  * `install_github("dhadka/OpenMORDM")`
+  * `install_github("dhadka/rgl@working")`
 
 ## Test Installation
 
