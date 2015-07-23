@@ -1,4 +1,4 @@
-Depending on your operating system and its current configuration, the instructions provided in this Wiki may differ from the steps required to install and use OpenMORDM.  This page details known issues and steps to resolve the issue.  **If you encounter issues not documented here, please [open a new issue](https://github.com/dhadka/OpenMORDM/issues).
+Depending on your operating system and its current configuration, the instructions provided in this Wiki may differ from the steps required to install and use OpenMORDM.  This page details known issues and steps to resolve the issue.  **If you encounter issues not documented here, please [open a new issue](https://github.com/dhadka/OpenMORDM/issues).**
 
 * OpenMORDM supports two versions of PRIM.  The interactive `sdtoolkit` version,
   enabled by the `method="sdprim"` argument to `analyze.prim`, can be error-prone.
