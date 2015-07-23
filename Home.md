@@ -3,7 +3,7 @@
   * [Windows](Windows Installation)
   * [Linux](Linux Installation)
   * [Mac OS](Mac OS Installation)
-* Installing Optional Features
+* [Installing Optional Features](Installing Optional Features)
 
 ## Beginner Topics
 * [Terminology](Terminology)
