@@ -6,25 +6,21 @@ This page details the steps required to install OpenMORDM on Mac OS X.
 
 2. Install XCode
 
-## Setting up OpenMORDM
+3. Install devtools and rgl
+  * Start R
+  * Run `install.packages("devtools")`
+  * Run `install.packages("rgl")`
 
-1. Download the latest version of OpenMORDM as a ZIP file
+## Installing OpenMORDM
 
-2. Extract the ZIP to a folder of your choice, in this example we will extract to `~/Desktop/OpenMORDM`
+1. Start R
 
-3. Start R
-
-4. Set R's working directory to the OpenMORDM folder
-  * e.g., `setwd("~/Desktop/OpenMORDM")`
-
-5. Install devtools: `install.packages("devtools")`
-
-6. Install OpenMORDM and its dependencies:
+2. Install OpenMORDM and its dependencies:
   * `library(devtools)`
-  * `install_local("rdyncall")`
-  * `install_local("shinyRGL")`
-  * `install_local("OpenMORDM")`
-  * `install_local("rgl")`
+  * `install_github("dhadka/rdyncall")`
+  * `install_github("dhadka/shinyRGL")`
+  * `install_github("dhadka/OpenMORDM")`
+  * `install_github("dhadka/rgl@working")`
 
 ## Test Installation
 
