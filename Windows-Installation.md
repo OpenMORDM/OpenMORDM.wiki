@@ -49,3 +49,5 @@ This page details the steps required to install OpenMORDM on Windows.
   * `explore(iris)`
 
 2. Your default web browser should appear (or a new tab opened) showing the OpenMORDM Web Visualization toolkit.  If you can see the OpenMORDM web page with a 3D scatter plot, then OpenMORDM was installed successfully.
+
+**Next: [Installing Optional Features](Installing Optional Features)**
