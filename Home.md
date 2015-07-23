@@ -7,9 +7,9 @@
 * Plots
   * [3D Plot](3D Plot)
   * [Parallel Coordinates Plot](Parallel Coordinates Plot)
-  * [Scatter Matrix]
-  * [Tradeoffs]
-  * [Histogram]
+  * [Scatter Matrix](Scatter Matrix)
+  * [Tradeoffs](Tradeoffs)
+  * [Histogram](Histogram)
 * Analysis
   * [Correlations](Correlations)
   * [Sensitivity Analysis](Sensitivity Analysis)
