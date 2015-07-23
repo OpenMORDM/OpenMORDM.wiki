@@ -1,0 +1,1 @@
+The Patient Rule Induction Method (PRIM) is a data mining technique (sometimes referred to as "bump hunting") for finding regions in high-dimensional space where a response variable has a predominantly high (or low) value.  PRIM operates by iteratively 
