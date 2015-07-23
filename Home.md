@@ -1,7 +1,9 @@
 ## Installation Instructions
-* [Windows](Windows Installation)
-* [Linux](Linux Installation)
-* [Mac OS](Mac OS Installation)
+* Installing OpenMORDM
+  * [Windows](Windows Installation)
+  * [Linux](Linux Installation)
+  * [Mac OS](Mac OS Installation)
+* Installing Optional Features
 
 ## Beginner Topics
 * [Terminology](Terminology)
