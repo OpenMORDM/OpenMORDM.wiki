@@ -1,4 +1,4 @@
-Assuming you have a [ShinyApps][http://shinyapps.io] account, datasets can be shared using the OpenMORDM web visualization toolkit.  We also assume that you have configured shinyapps with your account information.  If not, find instructions [here](http://shiny.rstudio.com/articles/shinyapps.html).
+Assuming you have a [ShinyApps](http://shinyapps.io) account, datasets can be shared using the OpenMORDM web visualization toolkit.  We also assume that you have configured shinyapps with your account information.  If not, find instructions [here](http://shiny.rstudio.com/articles/shinyapps.html).
 
 Being by creating a folder with the name of the data.  The URL to the visualizations will use the name of this folder, such as `accountname.shinyapps.io/foldername`.  Within this folder, create a file called `app.R` with the following content:
 
