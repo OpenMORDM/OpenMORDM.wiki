@@ -50,3 +50,5 @@ When we run each solution against the states of the world, we expect that the pe
     mordm.plot(data, color=robustness[,"Satisficing Type I"], palette=palette)
 
 Like before, the color green indicates better robustness to the deep uncertainties.  You may notice that the two robustness measures produce different results.  How we define robustness can produce dramatically different results, and we must always consider the consequences of our experimental design.  However, OpenMORDM lets us compare different robustness measures so we can become better informed.
+
+![Deep Uncertainty Plot](https://github.com/dhadka/OpenMORDM/blob/wiki_images/images/DeepUncertaintyParetoSet.png)
