@@ -58,14 +58,14 @@ Note that after writing the objectives/constraints to the standard output, the p
 
 ### Connecting the Model to OpenMORDM
 
-Models are connected to OpenMORDM using the `define.problem` function.  To see the documentation for this function, run `?define.problem` within R.  For this exercise, we will use the Rosenbrock function.  There are two decision variables with the bounds `[-100, 100]`.
+Models are connected to OpenMORDM using the `define.problem` function.  To see the documentation for this function, run `?define.problem` within R.  For this exercise, we will use the Rosenbrock function written in Python.  The first four arguments to `define.problem` is the function (in this case, the command to start the Python program) and the number of inputs, outputs, and constraints, respectively.  We additionally specify the lower and upper bounds of each input.  In this case, the bounds for each input are `[-100, 100]`.
 
     library(OpenMORDM)
 
     problem <- define.problem("python rosenbrock.py", 2, 1, 0,
 	    bounds=matrix(c(-100, 100, -100, 100), ncol=2))
 
-This assumes that you have installed Python on your computer and that `rosenbrock.py` is located in the current working directory for R.
+This assumes that you have installed Python on your computer and that `rosenbrock.py` is located in the current working directory for R.  Run the R command `getwd()` to determine the current working directory.
 
 ### Testing the Model
 
