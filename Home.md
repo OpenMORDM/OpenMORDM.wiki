@@ -7,22 +7,23 @@
 
 ## Beginner Topics
 * [Terminology](Terminology)
-* [Defining a Model](Defining a Model)
-* [Optimizing a Model](Optimizing a Model)
-* [Adding Deep Uncertainties](Adding Deep Uncertainties)
-* [Identifying Vulnerabilities](Identifying Vulnerabilities)
-* Plots
-  * [3D Plot](3D Plot)
-  * [Parallel Coordinates Plot](Parallel Coordinates Plot)
-  * [Scatter Matrix](Scatter Matrix)
-  * [Tradeoffs](Tradeoffs)
-  * [Histogram](Histogram)
-* Analysis
-  * [Correlations](Correlations)
-  * [Sensitivity Analysis](Sensitivity Analysis)
-  * [Patient Rule Induction Method (PRIM)](PRIM)
-  * [Classification and Regression Trees (CART)](CART)
+* Multiobjective Robust Decision Making
+  * [Defining a Model](Defining a Model)
+  * [Optimizing a Model](Optimizing a Model)
+  * [Adding Deep Uncertainties](Adding Deep Uncertainties)
+  * [Identifying Vulnerabilities](Identifying Vulnerabilities)
 * [Web Visualization](Web Visualization)
+  * Plots
+    * [3D Plot](3D Plot)
+    * [Parallel Coordinates Plot](Parallel Coordinates Plot)
+    * [Scatter Matrix](Scatter Matrix)
+    * [Tradeoffs](Tradeoffs)
+    * [Histogram](Histogram)
+  * Analysis
+    * [Correlations](Correlations)
+    * [Sensitivity Analysis](Sensitivity Analysis)
+    * [Patient Rule Induction Method (PRIM)](PRIM)
+    * [Classification and Regression Trees (CART)](CART)
 * [Known Issues / Troubleshooting](Known Issues)
 
 ## Advanced Topics
