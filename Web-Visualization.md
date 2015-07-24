@@ -9,4 +9,4 @@ Your web browser should automatically open to the web page, or if already open a
 
 ![Web Visualization Toolkit](https://github.com/dhadka/OpenMORDM/blob/wiki_images/images/mainWindow.png)
 
-**Next: [Known Issues / Troubleshooting](Known Issues)
+**Next: [Known Issues / Troubleshooting](Known Issues)**
