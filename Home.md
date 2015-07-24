@@ -1,5 +1,5 @@
 ## Installation Instructions
-* Installing OpenMORDM
+* [Installing OpenMORDM](Installing OpenMORDM)
   * [Windows](Windows Installation)
   * [Linux](Linux Installation)
   * [Mac OS](Mac OS Installation)
