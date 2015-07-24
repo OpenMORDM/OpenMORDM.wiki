@@ -20,3 +20,7 @@
   * [Classification and Regression Trees (CART)](CART)
 * [Web Visualization](Web Visualization)
 * [Known Issues / Troubleshooting](Known Issues)
+
+## Advanced Topics
+
+* [Building a Distributable Version of OpenMORDM](Distribute OpenMORDM)
