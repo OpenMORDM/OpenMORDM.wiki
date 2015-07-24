@@ -20,7 +20,8 @@ Each uncertainty parameter is shown as a vertical bar and the red region indicat
 
 Classification and Regression Trees (CART) recursively partition the samples within a dataset.  When using CART for classification, the dataset is partitioned to predict the sample category.  Here, we will assign two categories, `Success` and `Failure`, and use CART to determine the rules partitioning these two categories.
 
-    analyze.cart(factors, ifelse(samples[[design_id]]$objs[,"Reliability"]<1, "Failure", "Success"))
+    analyze.cart(factors, ifelse(samples[[design_id]]$objs[,"Reliability"]<1,
+        "Failure", "Success"))
 
 ![CART](https://github.com/dhadka/OpenMORDM/blob/wiki_images/images/cart2.png)
 
