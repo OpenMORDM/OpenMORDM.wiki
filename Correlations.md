@@ -27,3 +27,5 @@ The correlogram can be generated using the `corrgram()` function:
     library(corrgram)
     corrgram(data, order=FALSE, lower.panel=panel.shade,
         upper.panel=panel.pie, text.panel=panel.txt)
+
+**Next: [Sensitivity Analysis](Sensitivity Analysis)**
