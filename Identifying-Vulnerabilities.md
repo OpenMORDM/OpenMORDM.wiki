@@ -25,5 +25,5 @@ Classification and Regression Trees (CART) recursively partition the samples wit
 
 ![CART](https://github.com/dhadka/OpenMORDM/blob/wiki_images/images/cart2.png)
 
-Following the rules shown in this tree, such as `b < 0.22`, we can determine rules that lead to `Success` or `Failure` nodes.  As with PRIM, these rules can then be used to inform the design or used as monitoring signposts.
+Following the rules shown in this tree, such as `b < 0.22`, we can develop rules that lead to `Success` or `Failure` nodes.  As with PRIM, these rules can then be used to inform the design or used as monitoring signposts.
 
