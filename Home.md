@@ -9,6 +9,7 @@
 * [Terminology](Terminology)
 * [Defining a Model](Defining a Model)
 * [Optimizing a Model](Optimizing a Model)
+* [Adding Deep Uncertainties](Adding Deep Uncertainties)
 * Plots
   * [3D Plot](3D Plot)
   * [Parallel Coordinates Plot](Parallel Coordinates Plot)
