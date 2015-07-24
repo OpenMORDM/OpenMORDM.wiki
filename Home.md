@@ -10,6 +10,7 @@
 * [Defining a Model](Defining a Model)
 * [Optimizing a Model](Optimizing a Model)
 * [Adding Deep Uncertainties](Adding Deep Uncertainties)
+* [Identifying Vulnerabilities](Identifying Vulnerabilities)
 * Plots
   * [3D Plot](3D Plot)
   * [Parallel Coordinates Plot](Parallel Coordinates Plot)
