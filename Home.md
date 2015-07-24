@@ -7,6 +7,7 @@
 
 ## Beginner Topics
 * [Terminology](Terminology)
+* [Defining a Model](Defining a Model)
 * Plots
   * [3D Plot](3D Plot)
   * [Parallel Coordinates Plot](Parallel Coordinates Plot)
