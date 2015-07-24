@@ -7,3 +7,5 @@ Unlike many sensitivity analysis algorithms that require specific sampling strat
 For example, computing the sensitivities of the Iris flower data to the species category (the response) produces the figure below.  The height of the bar indicates the corresponding attribute has more influence in deciding the species.  We observe that Pedal.Length and Pedal.Width are the most important attributes.
 
 ![Sensitivities Plot](https://github.com/dhadka/OpenMORDM/blob/wiki_images/images/sensitivites.png)
+
+**Next: [Patient Rule Induction Method (PRIM)](PRIM)**
