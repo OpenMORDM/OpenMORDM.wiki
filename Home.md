@@ -8,6 +8,7 @@
 ## Beginner Topics
 * [Terminology](Terminology)
 * [Defining a Model](Defining a Model)
+* [Optimizing a Model](Optimizing a Model)
 * Plots
   * [3D Plot](3D Plot)
   * [Parallel Coordinates Plot](Parallel Coordinates Plot)
