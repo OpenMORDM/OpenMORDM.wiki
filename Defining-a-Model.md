@@ -34,6 +34,7 @@ For example, here is an implementation of the [Rosenbrock function](https://en.w
 OpenMORDM also accepts models from any other programming language so long as the models can be executed via the command line.  OpenMORDM uses a simple communication protocol for passing the model inputs to the executable and reading the model outputs/constraints.  After starting the program, OpenMORDM writes the model inputs on a single line to the program's standard input stream.  The inputs are separated by spaces.  Similarly, when the program finishes evaluating the model, the objectives and constraints are written to the program's standard output and separated by spaces.  This process repeats until OpenMORDM writes an empty line, indicating the program can safely terminate.  A Python example of the Rosenbrock function is shown below:
 
     from sys import *
+    import numpy as np
 
     while True:
         # Read the next line from standard input
@@ -44,13 +45,13 @@ OpenMORDM also accepts models from any other programming language so long as the
             break
 
         # Parse the decision variables from the input
-        x = map(float, line.split())
+        x = np.array(map(float, line.split()))
 
         # Evaluate the Rosenbrock problem
         objs = sum(100.0*(x[1:]-x[:-1]**2.0)**2.0 + (1-x[:-1])**2.0)
 
         # Print objectives to standard output, flush to write immediately
-        print " ".join(["%0.17f" % obj for obj in objs])
+        print " ".join(["%0.17f" % obj for obj in np.nditer(objs)])
         stdout.flush()
 
 Note that after writing the objectives/constraints to the standard output, the program should flush the output stream to ensure the values are written immediately.  Otherwise, the values may be buffered and the programs will stall.
@@ -61,11 +62,50 @@ Models are connected to OpenMORDM using the `define.problem` function.  To see t
 
     library(OpenMORDM)
 
-    rosenbrock <- function(x) {
-        n <- length(x)
-        as.vector(sum(100*(x[2:n]-x[1:(n-1)]^2)^2 + (x[1:(n-1)]-1)^2))
-    }
-
-    problem <- define.problem(rosenbrock, 2, 1, 0,
+    problem <- define.problem("python rosenbrock.py", 2, 1, 0,
 	    bounds=matrix(c(-100, 100, -100, 100), ncol=2))
 
+This assumes that you have installed Python on your computer and that `rosenbrock.py` is located in the current working directory for R.
+
+### Testing the Model
+
+If you have [installed the Borg MOEA](Installing Optional Features), you can attempt to optimize this function with the following command:
+
+    result <- borg.optimize(problem, 10000)
+
+The output from this call should appear similar to:
+
+    Running command: borg.exe -n 10000 -v 2 -o 1 -c 0 -l -100,-100 -u 100,100 -e 0.01 python rosenbrock.py
+    # BORG version: 1.8
+    # Current time: Fri Jul 24 10:33:56 2015
+    # Problem: python rosenbrock.py
+    # Number of variables: 2
+    # Number of objectives: 1
+    # Number of constraints: 0
+    # Lower bounds: -100 -100
+    # Upper bounds: 100 100
+    # Epsilons: 0.01
+    # Directions: 0
+    # Constraint mode: E
+    # Seed: (time)
+    1.0014853186230686 1.0029857722109079 2.22288678181e-006
+    #
+    # Finished
+
+The line `1.0014853186230686 1.0029857722109079 2.22288678181e-006` shows the two decision variables and the objective value.  This is near the true optimum of `[1,1]` with an objective value of `0`.
+
+### Handling Multiple Objectives
+
+The Rosenbrock function has a single-objective, but to take full advantage of MORDM the model should ideally have two or more objectives.  Below is an example of defining a model with multiple objectives.
+
+    nvars <- 100
+    nobjs <- 4
+    nconstrs <- 1
+
+    problem <- define.problem("./lake.exe", nvars, nobjs, nconstrs,
+        bounds=matrix(rep(range(0, 0.1), nvars), nrow=2),
+        names=c("Phosphorus in Lake", "Economic Benefit", "Inertia", "Reliability"),
+        maximize=c("Economic Benefit", "Inertia", "Reliability"),
+        epsilons=c(0.0001,0.0001,0.000001,0.000001))
+
+Note the new arguments to the `define.problem` function.  `names` provides a list of names for the objectives.  `maximize` indicates which objectives are maximized.  By default, OpenMORDM assumes all objectives are minimized unless specified by this argument.  `epsilons` specifies the resolution of solutions for each objective.  OpenMORDM automatically ignores solutions whose differences are less than the specified resolution.  This avoids enumerating a potentially infinite number of solutions.
