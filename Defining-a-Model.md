@@ -96,7 +96,13 @@ The line `1.0014853186230686 1.0029857722109079 2.22288678181e-006` shows the tw
 
 ### Handling Multiple Objectives
 
-The Rosenbrock function has a single-objective, but to take full advantage of MORDM the model should ideally have two or more objectives.  Below is an example of defining a model with multiple objectives.
+The Rosenbrock function has a single-objective, but to take full advantage of MORDM the model should ideally have two or more objectives.  To demonstrate this, we will use an environmental model called the Lake Problem.  Details on the Lake Problem can be found in the following journal article:
+
+> Hadka, D., J. Herman, P. Reed, and K. Keller.  "An Open Source Framework for Many-Objective Robust Decision Making."  Accepted to Environmental Modelling & Software.  DOI: 10.1016/j.envsoft.2015.07.014
+
+To use the Lake Problem, we must first compile the executable, `lake.exe`.  First, download the [Lake Problem source code](https://github.com/dhadka/OpenMORDM/releases/download/1.0/LakeProblem.zip).  Extract the ZIP file and run `make`.  This will compile the executable `lake.exe`.  We recommend copying `lake.exe` to your current working directory in R.
+
+Within R, we can configure OpenMORDM for the Lake Problem as follows:
 
     nvars <- 100
     nobjs <- 4
@@ -108,4 +114,8 @@ The Rosenbrock function has a single-objective, but to take full advantage of MO
         maximize=c("Economic Benefit", "Inertia", "Reliability"),
         epsilons=c(0.0001,0.0001,0.000001,0.000001))
 
-Note the new arguments to the `define.problem` function.  `names` provides a list of names for the objectives.  These names are used later when generating plots.  `maximize` indicates which objectives are maximized.  By default, OpenMORDM assumes all objectives are minimized unless specified by this argument.  `epsilons` specifies the resolution of solutions for each objective.  OpenMORDM automatically ignores solutions whose differences are less than the specified resolution.  This avoids enumerating a potentially infinite number of solutions.  Larger epsilons will result in fewer solutions, and vice versa.
+The Lake Problem defines 100 inputs, each ranging from 0 to 0.1.  These inputs define pollution control strategies, or the amount of acceptable pollution for a given year.  Thus, we are considered a 100 year timeframe.  The four objectives measure the amount of pollution (phosphorus) in the lake, the economic benefit gained from polluting the lake, a restriction on how significant the pollution control strategy can change from year-to-year (inertia), and the probability that the lake becomes irreversibly polluted (reliability).  Please refer to the paper cited above for additional details.
+
+We also include several additional arguments.  `names` provides a list of names for the objectives.  These names are used later when generating plots.  `maximize` indicates which objectives are maximized.  By default, OpenMORDM assumes all objectives are minimized unless specified by this argument.  `epsilons` specifies the resolution of solutions for each objective.  OpenMORDM automatically ignores solutions whose differences are less than the specified resolution.  This avoids enumerating a potentially infinite number of solutions.  Larger epsilons will result in fewer solutions, and vice versa.
+
+**Next: [Optimizing a Model](Optimizing a Model)**
