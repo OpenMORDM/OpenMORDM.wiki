@@ -23,4 +23,5 @@
 
 ## Advanced Topics
 
+* [Deploying on ShinyApps](Deploy on ShinyApps)
 * [Building a Distributable Version of OpenMORDM](Distribute OpenMORDM)
