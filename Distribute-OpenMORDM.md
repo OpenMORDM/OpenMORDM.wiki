@@ -10,7 +10,7 @@ To build a Windows binary package of OpenMORDM that can be deployed on CRAN, fol
 
 3. Start R and run `roxygen2::roxygenize("C:/OpenMORDM")`
 
-4. Within R, run `promptPackage("OpenMORDM", filename="C:/path/to/openmordm/OpenMORDM/man/OpenMORDM-package.Rd", final=TRUE)`
+4. Within R, run `promptPackage("OpenMORDM", filename="C:/OpenMORDM/man/OpenMORDM-package.Rd", final=TRUE)`
 
 5. Exit R
 
