@@ -6,8 +6,6 @@ With the model setup, we can now attempt to discover the best pollution control 
 
     data <- borg.optimize(problem, 100000)
 
-To see the best solutions discovered by the Borg MOEA, run:
+It will take several minutes for the optimization to run.  Once finished, we can generate a 3D plot of the best solutions:
 
-    mordm.get.set(data)
-
-You will notice that there are several solutions printed.  In f
+You will notice that there are several solutions printed.  I
