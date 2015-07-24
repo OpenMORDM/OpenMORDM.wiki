@@ -2,3 +2,4 @@ The Patient Rule Induction Method (PRIM) is a data mining technique (sometimes r
 
 Since the peeling process is greedy, PRIM may make suboptimal choices of which samples to remove.  To correct for this, PRIM also applies a "pasting" operating, where the PRIM box size is increased as long as the mean response value does not decline.
 
+**Next: [Classification and Regression Trees (CART)](CART)**
