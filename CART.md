@@ -37,3 +37,5 @@ If you instead would like to use conditional inference trees, the following comm
     library(party)
     fit <- ctree(formula, data)
     plot(fit, type="extended")
+
+**Next: [Web Visualization](Web Visualization)**
