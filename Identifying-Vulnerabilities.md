@@ -14,7 +14,7 @@ The resulting PRIM box is shown below:
 
 ![PRIM](https://github.com/dhadka/OpenMORDM/blob/wiki_images/images/prim.png)
 
-Each uncertainty parameter is shown as a vertical bar and the red region indicates where poor reliability is observed.  We want to avoid parameters falling within the red regions.  In this exercise, since the parameters represent naturally-occurring factors we can not control, these red regions are instead act as monitoring signposts.  If in the future we determine the lake's true parameters fall within the red regions, then we know that there is a higher likelihood that the lake will become polluted given the implemented pollution control policy.  If this were to occur, we would need to become proactive to avoid polluting the lake.
+Each uncertainty parameter is shown as a vertical bar and the red region indicates where poor reliability is observed.  We want to avoid parameters falling within the red regions.  In this exercise, since the parameters represent naturally-occurring factors we can not control, these red regions instead act as monitoring signposts.  If in the future we determine the lake's true parameters fall within the red regions, then we know there is a higher likelihood that the lake will become polluted given the implemented pollution control policy.  If this were to occur, we would need to become proactive to avoid polluting the lake.
 
 ### Classification and Regression Trees (CART)
 
