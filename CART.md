@@ -38,4 +38,4 @@ If you instead would like to use conditional inference trees, the following comm
     fit <- ctree(formula, data)
     plot(fit, type="extended")
 
-**Next: [Web Visualization](Web Visualization)**
+**Next: [Advanced Use](Advanced Use)**
