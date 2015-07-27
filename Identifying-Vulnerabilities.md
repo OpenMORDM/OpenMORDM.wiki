@@ -27,4 +27,4 @@ Classification and Regression Trees (CART) recursively partition the samples wit
 
 Following the rules shown in this tree, such as `b < 0.22`, we can develop rules that lead to `Success` or `Failure` nodes.  As with PRIM, these rules can then be used to inform the design or used as monitoring signposts.
 
-**Next: [Web Visualization](Web Visualization)
+**Next: [Web Visualization](Web Visualization)**
