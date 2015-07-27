@@ -9,7 +9,7 @@ In this case, the model has two inputs: `x[1]` and `x[2]`.  We want to use sensi
     problem <- define.problem(rosenbrock, 2, 1, 0,
         bounds=matrix(c(-100, 100, -100, 100), ncol=2))
 
-Finally, we invoke `compute.sensitivity`.  At a minimum, three arguments are required: the model, the model output we are computing the sensitivities for, and the number of random samples.  By default, the `fast99` method is used.  A standardized output is produced containing the sensitivity index, it ranking, and the associated confidence interval (if available).  Depending on the SA method, the algorithm may produce first and/or total-order sensitivity indices.  For example, running with `method="fast99"` produces first and total-order indices:
+Finally, we invoke `compute.sensitivity`.  At a minimum, three arguments are required: the model, the model output we are computing the sensitivities for, and the number of random samples.  By default, the `fast99` method is used.  A standardized output is produced containing the sensitivity index, its ranking, and the associated confidence interval (if available).  Depending on the SA method, the algorithm may produce first and/or total-order sensitivity indices.  For example, running with `method="fast99"` produces first and total-order indices:
 
     > compute.sensitivity(problem, objective=1, nsamples=10000)
     $Si
