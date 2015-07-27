@@ -24,6 +24,7 @@
     * [Sensitivity Analysis](Sensitivity Analysis)
     * [Patient Rule Induction Method (PRIM)](PRIM)
     * [Classification and Regression Trees (CART)](CART)
+  * [Advanced Use](Advanced Use)
 * [Known Issues / Troubleshooting](Known Issues)
 
 ## Advanced Topics
