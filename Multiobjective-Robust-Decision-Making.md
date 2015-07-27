@@ -15,4 +15,4 @@ For a more in-depth discussion of OpenMORDM, please refer to the following journ
 
 > Hadka, D., J. Herman, P. Reed, and K. Keller.  "An Open Source Framework for Many-Objective Robust Decision Making."  Accepted to Environmental Modelling & Software.  DOI: 10.1016/j.envsoft.2015.07.014
 
-** Next: [Defining a Model](Defining a Model)**
+**Next: [Defining a Model](Defining a Model)**
