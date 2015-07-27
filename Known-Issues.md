@@ -24,3 +24,5 @@ Depending on your operating system and its current configuration, the instructio
 * Some `rgl` commands may output the warning `"internal error -3 in R_decompress1"`.
   It does not appear this warning affects the software in any way, and is likely
   safe to ignore.
+
+**Next: [Deploy on ShinyApps](Deploy on ShinyApps)**
