@@ -26,12 +26,18 @@ Finally, we invoke `compute.sensitivity`.  At a minimum, three arguments are req
 
 Alternatively, we could use `method="plischke"` to use the Estimation of Borgonovo's Delta Moment Independent Measure method:
 
-    > compute.sensitivity(problem, objective=1, nsamples=10000, method="plischke")
+    > compute.sensitivity(problem, objective=1, nsamples=10000, method="plischke", nboot=100)
     $Si
-    [1] 0.9780607 0.001217905
+                x1          x2
+    [1,] 0.9763454 0.003226798
 
     $rank
     [1] 1 2
+
+    $Ci
+          min. c.i.   max. c.i.
+    X1  0.974596283 0.978223892
+    X2 -0.002121627 0.003718198
 
 or `method="sobol2007"` to use a variant of Sobol's sensitivity analysis:
 
@@ -48,6 +54,6 @@ or `method="sobol2007"` to use a variant of Sobol's sensitivity analysis:
     $rank.total
     [1] 1 2
 
-Supported methods include `fast99`, `sobol`, `sobol2002`, `sobol2007`, `sobolEff`, `soboljansen`, `sobolmara`, `sobolroalhs`, `morris`, `prc`, `src`, and `plischke`.  See the R `sensitivity` package for descriptions of these algorithms.
+Supported methods include `fast99`, `sobol`, `sobol2002`, `sobol2007`, `sobolEff`, `soboljansen`, `sobolmara`, `sobolroalhs`, `morris`, `prc`, `src`, and `plischke`.  See the R `sensitivity` package for descriptions of these algorithms.  Any arguments for the underlying methods can be passed to `compute.sensitivity`.  These additional arguments are typically required for computing confidence intervals, where the resampling size must be defined.
 
 Note: Python users may be interested in [SALib](http://salib.github.io/SALib/), which provides convenient implementations of most of these SA methods.
