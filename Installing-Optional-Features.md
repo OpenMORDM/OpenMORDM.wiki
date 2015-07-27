@@ -27,3 +27,5 @@ OpenMORDM provides the `borg.optimize` method for optimizing a model with the Bo
 ## Loading from Excel Documents
 
 OpenMORDM uses the `gdata` library to load Excel documents.  Windows users should follow [these instructions](https://cran.r-project.org/web/packages/gdata/INSTALL) for installing `gdata`.  Linux and Mac OS users should first install Perl, then run `install.packages("gdata")` within R.
+
+**Next: [Multiobjective Robust Decision Making](Multiobjective Robust Decision Making)**
