@@ -13,7 +13,7 @@
   * [Adding Deep Uncertainties](Adding Deep Uncertainties)
   * [Identifying Vulnerabilities](Identifying Vulnerabilities)
 * [Web Visualization](Web Visualization)
-  * Plots
+  * [Plots](OpenMORDM Plotting Capabilities)
     * [3D Plot](3D Plot)
     * [Parallel Coordinates Plot](Parallel Coordinates Plot)
     * [Scatter Matrix](Scatter Matrix)
