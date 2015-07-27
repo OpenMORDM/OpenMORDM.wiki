@@ -13,3 +13,5 @@ Finally, deploy the application to shinyapps.io:
     deployApp()
 
 The command `deployApp()` deploys the Shiny application located in the current directory.  You can alternatively specify the path, such as `deployApp("C:/OpenMORDM/MyApp")`.
+
+**Next: [Building a Distributable Version of OpenMORDM](Distribute OpenMORDM)**
