@@ -124,3 +124,5 @@ The example below create a bar plot for the selected point showing the decision 
 	}
 
 	explore(..., selection.panel=selection.panel)
+
+**Next: [Known Issues / Troubleshooting](Known Issues)**
