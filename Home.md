@@ -28,5 +28,6 @@
 
 ## Advanced Topics
 
+* [Advanced Sensitivity Analysis](Advanced Sensitivity Analysis)
 * [Deploying on ShinyApps](Deploy on ShinyApps)
 * [Building a Distributable Version of OpenMORDM](Distribute OpenMORDM)
