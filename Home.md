@@ -6,7 +6,6 @@
 * [Installing Optional Features](Installing Optional Features)
 
 ## Beginner Topics
-* [Terminology](Terminology)
 * [Multiobjective Robust Decision Making](Multiobjective Robust Decision Making)
   * [Defining a Model](Defining a Model)
   * [Optimizing a Model](Optimizing a Model)
