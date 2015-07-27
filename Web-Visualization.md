@@ -9,4 +9,19 @@ Your web browser should automatically open to the web page, or if already open a
 
 ![Web Visualization Toolkit](https://github.com/dhadka/OpenMORDM/blob/wiki_images/images/mainWindow.png)
 
-**Next: [Known Issues / Troubleshooting](Known Issues)**
+This web interface provides access to the following plotting and analysis tools:
+
+  * [Plots](OpenMORDM Plotting Capabilities)
+    * [3D Plot](3D Plot)
+    * [Parallel Coordinates Plot](Parallel Coordinates Plot)
+    * [Scatter Matrix](Scatter Matrix)
+    * [Tradeoffs](Tradeoffs)
+    * [Histogram](Histogram)
+  * [Analysis](OpenMORDM Analytical Capabilities)
+    * [Correlations](Correlations)
+    * [Sensitivity Analysis](Sensitivity Analysis)
+    * [Patient Rule Induction Method (PRIM)](PRIM)
+    * [Classification and Regression Trees (CART)](CART)
+  * [Advanced Use](Advanced Use)
+
+**Next: [Plots](OpenMORDM Plotting Capabilities)**
