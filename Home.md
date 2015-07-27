@@ -19,7 +19,7 @@
     * [Scatter Matrix](Scatter Matrix)
     * [Tradeoffs](Tradeoffs)
     * [Histogram](Histogram)
-  * Analysis
+  * [Analysis](OpenMORDM Analytical Capabilities)
     * [Correlations](Correlations)
     * [Sensitivity Analysis](Sensitivity Analysis)
     * [Patient Rule Induction Method (PRIM)](PRIM)
