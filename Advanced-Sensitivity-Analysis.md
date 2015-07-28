@@ -1,4 +1,4 @@
-R supports many different sensitivity analysis (SA) methods, but each defines its own function, requires different arguments, etc.  OpenMORDM provides a simplified and unified interface to many of these SA algorithms.  For this example, we will use the Rosenbrock function:
+R supports many different sensitivity analysis (SA) methods, but their use is inconsistent as they require different inputs and the format of outputs varies.  OpenMORDM provides a simplified and unified interface to many of these SA algorithms.  For this example, we will use the Rosenbrock function:
 
     rosenbrock <- function(x) {
         100*(x[2]-x[1]^2)^2 + (x[1]-1)^2
