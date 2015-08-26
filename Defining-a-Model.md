@@ -13,25 +13,85 @@ We will discuss the details of each of these below.
 
 ### The Model
 
-OpenMORDM currently supports models in two forms: an R function or a compiled executable.  If using an R function, the function should be of the form:
+OpenMORDM currently supports models in two forms: an R function or a compiled executable.  This tutorial will focus primarily on using an R function.  See the [OpenMORDM Supplemental Materials](https://github.com/dhadka/OpenMORDM/releases/download/1.0/OpenMORDM.Supplemental.Material.Rev2.zip) for an example using a compiled executable.
 
-    model <- function(x) {
+If using an R function, the function should be of the form:
+
+    model <- function(decisions) {
         # evaluate the model
         return(c(obj1, obj2, obj3, constr1, constr2))
     }
 
-where `x` is a vector of model inputs (decision variables), and the function returns a vector containing the objectives and constraints.  Alternatively, the function can also return a list separating the objectives and constraints:
+where `decisions` is a vector of model inputs (decision variables), and the function returns a vector containing the objectives and constraints.  Alternatively, the function can also return a list separating the objectives and constraints:
 
     return(list(objectives=c(obj1, obj2, obj3), constraints=(constr1, constr2)))
 
-For example, here is an implementation of the [Rosenbrock function](https://en.wikipedia.org/wiki/Rosenbrock_function):
+Note that all objectives are to be minimized.  For maximized objectives, the easiest option is to negate the value.  When you call `define.problem` within OpenMORDM, you will also want to include the `maximize` argument to ensure OpenMORDM handles your maximized objectives correctly.  Any non-zero constraint value is considered a constraint violation.  Additionally, smaller constraint values are considered "better" than larger constraint values (ignoring sign).
 
-    rosenbrock <- function(x) {
-        n <- length(x)
-        as.vector(sum(100*(x[2:n]-x[1:(n-1)]^2)^2 + (x[1:(n-1)]-1)^2))
+For example, in the following we will use an environmental test problem called the Lake Problem.  Details of this problem can be found in our paper:
+
+> Hadka, D., J. Herman, P. Reed, and K. Keller.  "An Open Source Framework for Many-Objective Robust Decision Making."  Accepted to Environmental Modelling & Software.  DOI: 10.1016/j.envsoft.2015.07.014
+
+In the Lake Problem function below, the argument `decisions` will reflect the level of allowed pollution each year for a 100 year time period.  In addition, the function defines several optional parameters, such as `b=0.42`.  These additional parameters must be given default values.
+
+    lake.eval <- function(decisions, samples=100, days=100, b=0.42, q=2, mean=0.02,
+                          stdev=0.001, delta=0.98, alpha=0.4, beta=0.08,
+                          reliability.threshold=0.9, inertia.threshold=-0.02) {
+        pcrit <- uniroot(function(y) y^q/(1+y^q) - b*y, c(0.01, 1.5))$root
+        X <- rep(0, days)
+        objs <- rep(0, 4)
+   
+        for (i in 1:samples) {
+            X[1] <- 0
+            natural.pollution <- rlnorm(days,
+                                        log(mean^2/sqrt(stdev^2 + mean^2)),
+                                        sqrt(log(1+stdev^2/mean^2)))
+       
+            for (t in 2:days) {
+                X[t] <- (1-b)*X[t-1] + X[t-1]^q/(q+X[t-1]^q) + decisions[t] + natural.pollution[t]
+            }
+       
+            objs[1] <- objs[1] + max(X) / samples
+            objs[4] <- objs[4] - sum(X < pcrit) / (samples*days)
+        }
+   
+        objs[2] <- -sum(alpha*decisions*delta^(1:days))
+        objs[3] <- -sum(diff(decisions) > inertia.threshold) / (days-1)
+   
+        list(objectives=objs, constraints=max(reliability.threshold+objs[4], 0))
     }
 
-Note that all objectives are to be minimized.  For maximized objectives, the easiest option is to negate the value.  When you call `define.problem` within OpenMORDM, you will also want to include the `maximize` argument to ensure OpenMORDM handles your maximized objectives correctly.  Any non-zero constraint value is considered a constraint violation.  Additionally, smaller constraint values are considered "better" than larger constraint values (ignoring sign).
+We can test this function by passing in example inputs.  For example, what happens if we allow a pollution level of `0.1` every year:
+
+    lake.eval(rep(0.1, 100))
+
+    $objectives
+    [1]  1.679454 -1.700066 -1.000000 -0.140000
+
+    $constraints
+    [1] 0.76
+
+### Connecting the Model to OpenMORDM
+
+Models are connected to OpenMORDM using the `define.problem` function.  To see the documentation for this function, run `?define.problem` within R.  The first four arguments to `define.problem` is the function (either an R function or the command line to invoke the compiled executable) and the number of inputs, outputs, and constraints, respectively.
+
+    library(OpenMORDM)
+
+    nvars <- 100
+    nobjs <- 4
+    nconstrs <- 1
+
+    problem <- define.problem("./lake.exe", nvars, nobjs, nconstrs,
+        bounds=matrix(rep(range(0, 0.1), nvars), nrow=2),
+        names=c("Phosphorus in Lake", "Economic Benefit", "Inertia", "Reliability"),
+        maximize=c("Economic Benefit", "Inertia", "Reliability"),
+        epsilons=c(0.0001,0.0001,0.000001,0.000001))
+
+The Lake Problem defines 100 inputs, each ranging from 0 to 0.1.  These inputs define pollution control strategies, or the amount of acceptable pollution for a given year.  Thus, we are considered a 100 year timeframe.  The four objectives measure the amount of pollution (phosphorus) in the lake, the economic benefit gained from polluting the lake, a restriction on how significant the pollution control strategy can change from year-to-year (inertia), and the probability that the lake becomes irreversibly polluted (reliability).  Please refer to the paper cited above for additional details.
+
+We also include several additional arguments.  `names` provides a list of names for the objectives.  These names are used later when generating plots.  `maximize` indicates which objectives are maximized.  By default, OpenMORDM assumes all objectives are minimized unless specified by this argument.  `epsilons` specifies the resolution of solutions for each objective.  OpenMORDM automatically ignores solutions whose differences are less than the specified resolution.  This avoids enumerating a potentially infinite number of solutions.  Larger epsilons will result in fewer solutions, and vice versa.
+
+### Non-R Models
 
 OpenMORDM also accepts models from any other programming language so long as the models can be executed via the command line.  OpenMORDM uses a simple communication protocol for passing the model inputs to the executable and reading the model outputs/constraints.  After starting the program, OpenMORDM writes the model inputs on a single line to the program's standard input stream.  The inputs are separated by spaces.  Similarly, when the program finishes evaluating the model, the objectives and constraints are written to the program's standard output and separated by spaces.  This process repeats until OpenMORDM writes an empty line, indicating the program can safely terminate.  A Python example of the Rosenbrock function is shown below:
 
@@ -57,67 +117,5 @@ OpenMORDM also accepts models from any other programming language so long as the
         stdout.flush()
 
 Note that after writing the objectives/constraints to the standard output, the program should flush the output stream to ensure the values are written immediately.  Otherwise, the values may be buffered and the programs will stall.
-
-### Connecting the Model to OpenMORDM
-
-Models are connected to OpenMORDM using the `define.problem` function.  To see the documentation for this function, run `?define.problem` within R.  For this exercise, we will use the Rosenbrock function written in Python.  The first four arguments to `define.problem` is the function (in this case, the command to start the Python program) and the number of inputs, outputs, and constraints, respectively.  We additionally specify the lower and upper bounds of each input.  In this case, the bounds for each input are `[-100, 100]`.
-
-    library(OpenMORDM)
-
-    problem <- define.problem("python rosenbrock.py", 2, 1, 0,
-	    bounds=matrix(c(-100, 100, -100, 100), ncol=2))
-
-This assumes that you have installed Python on your computer and that `rosenbrock.py` is located in the current working directory for R.  Run the R command `getwd()` to determine the current working directory.
-
-### Testing the Model
-
-If you have [installed the Borg MOEA](Installing Optional Features), you can attempt to optimize this function with the following command:
-
-    result <- borg.optimize(problem, 10000)
-
-The output from this call should appear similar to:
-
-    Running command: borg.exe -n 10000 -v 2 -o 1 -c 0 -l -100,-100 -u 100,100 -e 0.01 python rosenbrock.py
-    # BORG version: 1.8
-    # Current time: Fri Jul 24 10:33:56 2015
-    # Problem: python rosenbrock.py
-    # Number of variables: 2
-    # Number of objectives: 1
-    # Number of constraints: 0
-    # Lower bounds: -100 -100
-    # Upper bounds: 100 100
-    # Epsilons: 0.01
-    # Directions: 0
-    # Constraint mode: E
-    # Seed: (time)
-    1.0014853186230686 1.0029857722109079 2.22288678181e-006
-    #
-    # Finished
-
-The line `1.0014853186230686 1.0029857722109079 2.22288678181e-006` shows the two decision variables and the objective value.  This is near the true optimum of `[1,1]` with an objective value of `0`.
-
-### Handling Multiple Objectives
-
-The Rosenbrock function has a single-objective, but to take full advantage of MORDM the model should ideally have two or more objectives.  To demonstrate this, we will use an environmental model called the Lake Problem.  Details on the Lake Problem can be found in the following journal article:
-
-> Hadka, D., J. Herman, P. Reed, and K. Keller.  "An Open Source Framework for Many-Objective Robust Decision Making."  Accepted to Environmental Modelling & Software.  DOI: 10.1016/j.envsoft.2015.07.014
-
-To use the Lake Problem, we must first compile the executable, `lake.exe`.  First, download the [Lake Problem source code](https://github.com/dhadka/OpenMORDM/releases/download/1.0/LakeProblem.zip).  Extract the ZIP file and run `make`.  This will compile the executable `lake.exe`.  We recommend copying `lake.exe` to your current working directory in R.
-
-Within R, we can configure OpenMORDM for the Lake Problem as follows:
-
-    nvars <- 100
-    nobjs <- 4
-    nconstrs <- 1
-
-    problem <- define.problem("./lake.exe", nvars, nobjs, nconstrs,
-        bounds=matrix(rep(range(0, 0.1), nvars), nrow=2),
-        names=c("Phosphorus in Lake", "Economic Benefit", "Inertia", "Reliability"),
-        maximize=c("Economic Benefit", "Inertia", "Reliability"),
-        epsilons=c(0.0001,0.0001,0.000001,0.000001))
-
-The Lake Problem defines 100 inputs, each ranging from 0 to 0.1.  These inputs define pollution control strategies, or the amount of acceptable pollution for a given year.  Thus, we are considered a 100 year timeframe.  The four objectives measure the amount of pollution (phosphorus) in the lake, the economic benefit gained from polluting the lake, a restriction on how significant the pollution control strategy can change from year-to-year (inertia), and the probability that the lake becomes irreversibly polluted (reliability).  Please refer to the paper cited above for additional details.
-
-We also include several additional arguments.  `names` provides a list of names for the objectives.  These names are used later when generating plots.  `maximize` indicates which objectives are maximized.  By default, OpenMORDM assumes all objectives are minimized unless specified by this argument.  `epsilons` specifies the resolution of solutions for each objective.  OpenMORDM automatically ignores solutions whose differences are less than the specified resolution.  This avoids enumerating a potentially infinite number of solutions.  Larger epsilons will result in fewer solutions, and vice versa.
 
 **Next: [Optimizing a Model](Optimizing a Model)**
