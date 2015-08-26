@@ -83,7 +83,7 @@ Models are connected to OpenMORDM using the `define.problem` function.  To see t
     nobjs <- 4
     nconstrs <- 1
 
-    problem <- define.problem("./lake.exe", nvars, nobjs, nconstrs,
+    problem <- define.problem(lake.eval, nvars, nobjs, nconstrs,
         bounds=matrix(rep(range(0, 0.1), nvars), nrow=2),
         names=c("Phosphorus in Lake", "Economic Benefit", "Inertia", "Reliability"),
         maximize=c("Economic Benefit", "Inertia", "Reliability"),
