@@ -31,7 +31,7 @@ For example, here is an implementation of the [Rosenbrock function](https://en.w
         as.vector(sum(100*(x[2:n]-x[1:(n-1)]^2)^2 + (x[1:(n-1)]-1)^2))
     }
 
-Note that all objectives are to be minimized.  For maximized objectives, the easiest option is to negate the value.  When you call `define.problem` within OpenMORDM, you will also want to include the `maximize` argument to ensure OpenMORDM handles your maximized objectives correctly.  Additionally, any non-zero constraint value is considered a constraint violation.
+Note that all objectives are to be minimized.  For maximized objectives, the easiest option is to negate the value.  When you call `define.problem` within OpenMORDM, you will also want to include the `maximize` argument to ensure OpenMORDM handles your maximized objectives correctly.  Any non-zero constraint value is considered a constraint violation.  Additionally, smaller constraint values are considered "better" than larger constraint values (ignoring sign).
 
 OpenMORDM also accepts models from any other programming language so long as the models can be executed via the command line.  OpenMORDM uses a simple communication protocol for passing the model inputs to the executable and reading the model outputs/constraints.  After starting the program, OpenMORDM writes the model inputs on a single line to the program's standard input stream.  The inputs are separated by spaces.  Similarly, when the program finishes evaluating the model, the objectives and constraints are written to the program's standard output and separated by spaces.  This process repeats until OpenMORDM writes an empty line, indicating the program can safely terminate.  A Python example of the Rosenbrock function is shown below:
 
