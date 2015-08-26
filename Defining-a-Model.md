@@ -61,7 +61,7 @@ In the Lake Problem function below, the argument `decisions` will reflect the le
         list(objectives=objs, constraints=max(reliability.threshold+objs[4], 0))
     }
 
-The optional arguments define certain properties of the lake (see the cited paper for details).  We start by making educated guesses as to the parameters of the lake and use these educated guesses as the default values.  Since we are not 100% certain of these values but have based them off of experimental evidence, we refer to them as as well-characterized parameters.  Later, we will discuss how to handle situations where the parameters or their distributions are not well-defined, called "deep uncertainty".
+The optional arguments define certain properties of the lake.  For example, `mean` and `stdev` control the amount of naturally-occurring pollution that enters the lake.  `b` and `q` control how quickly the lake can remove pollution through various natural processes.  The default values for each of these parameters is our educated guess as to the true value.  Since we are not 100% certain of these values but have based them off of experimental evidence, we refer to them as as well-characterized uncertainty.  Later, we will discuss how to handle situations where the parameters or their distributions are not well-defined, called "deep uncertainty".
 
 We can test this function by passing in example inputs.  For example, what happens if we allow a pollution level of `0.1` every year:
 
