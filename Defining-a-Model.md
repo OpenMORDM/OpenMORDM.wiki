@@ -32,7 +32,13 @@ For example, in the following we will use an environmental test problem called t
 
 > Hadka, D., J. Herman, P. Reed, and K. Keller.  "An Open Source Framework for Many-Objective Robust Decision Making."  Accepted to Environmental Modelling & Software.  DOI: 10.1016/j.envsoft.2015.07.014
 
-In the Lake Problem function below, the argument `decisions` will reflect the level of allowed pollution each year for a 100 year time period.  In addition, the function defines several optional parameters, such as `b=0.42`.  These additional parameters must be given default values.
+The Lake Problem models a hypothetical town situated near a lake.  The lake provides tourism and recreation activities for the town, and thus the town's inhabitants wish to maintain the quality of the lake.  However, industrial activities and farming release pollutants into the lake.  The goal of this exercise is to determine an acceptable level of pollution that can be released without polluting the lake.  We will have to balance the desire for increased economic activity (which increases pollution) with the aversion to polluting the lake.  A diagram of this system is shown below.
+
+![Lake Problem Image](https://github.com/dhadka/OpenMORDM/blob/wiki_images/images/lakeProblemWithUncertainties.png)
+
+This system is driven by five parameters.  `mean` and `stdev` control the amount of naturally-occurring pollution that enters the lake.  This type of pollution can not be controlled.  `b` and `q` control how quickly the lake can remove pollution through various natural processes.  `delta` specifies the discount rate for valuing the economic benefit in future years.  
+
+The R model for the Lake Problem is shown below. The argument `decisions` will reflect the level of allowed pollution.  `decisions` will be a vector with 100 values, specifying the allowed pollution for each year in the 100 year simulation.  The remaining arguments will remain fixed for this exercise.
 
     lake.eval <- function(decisions, samples=100, days=100, b=0.42, q=2, mean=0.02,
                           stdev=0.001, delta=0.98, alpha=0.4, beta=0.08,
@@ -61,7 +67,9 @@ In the Lake Problem function below, the argument `decisions` will reflect the le
         list(objectives=objs, constraints=max(reliability.threshold+objs[4], 0))
     }
 
-The optional arguments define certain properties of the lake.  For example, `mean` and `stdev` control the amount of naturally-occurring pollution that enters the lake.  `b` and `q` control how quickly the lake can remove pollution through various natural processes.  The default values for each of these parameters is our educated guess as to the true value.  Since we are not 100% certain of these values but have based them off of experimental evidence, we refer to them as as well-characterized uncertainty.  Later, we will discuss how to handle situations where the parameters or their distributions are not well-defined, called "deep uncertainty".
+The Lake Problem has four objectives and one constraint.  The four objectives measure the amount of pollution (phosphorus) in the lake, the economic benefit gained from polluting the lake, a restriction on how significant the pollution control strategy can change from year-to-year (inertia), and the probability that the lake becomes irreversibly polluted (reliability).  The constraint requires that that lake must remain unpolluted for at least 90% of the time periods in each simulation.
+
+The goal of this exercise is to find the optimal set of decisions that will minimize the pollution in the lake, maximize economic benefit, minimize the need for policy changes (inertia), and maximize the reliability.  The optimal decisions depends on the system properties, primarily `b`, `q`, `mean`, `stdev`, and `delta`.  In real-world scenarios, the values for these properties might not be known.  In this case, we have estimated what the value should be.  However, since we are not 100% certain that our estimates are correct, we say these parameters have well-characterized uncertainty.  Later, we will discuss how to handle situations where the parameters or their distributions are not well-defined or cannot be reliably estimated, called "deep uncertainty".
 
 We can test this function by passing in example inputs.  For example, what happens if we allow a pollution level of `0.1` every year:
 
@@ -89,7 +97,7 @@ Models are connected to OpenMORDM using the `define.problem` function.  To see t
         maximize=c("Economic Benefit", "Inertia", "Reliability"),
         epsilons=c(0.0001,0.0001,0.000001,0.000001))
 
-The Lake Problem defines 100 inputs, each ranging from 0 to 0.1.  These inputs define pollution control strategies, or the amount of acceptable pollution for a given year.  Thus, we are considered a 100 year timeframe.  The four objectives measure the amount of pollution (phosphorus) in the lake, the economic benefit gained from polluting the lake, a restriction on how significant the pollution control strategy can change from year-to-year (inertia), and the probability that the lake becomes irreversibly polluted (reliability).  Please refer to the paper cited above for additional details.
+The Lake Problem defines 100 inputs, each ranging from 0 to 0.1.  These inputs define pollution control strategies, or the amount of acceptable pollution for a given year.    Please refer to the paper cited above for additional details.
 
 We also include several additional arguments.  `names` provides a list of names for the objectives.  These names are used later when generating plots.  `maximize` indicates which objectives are maximized.  By default, OpenMORDM assumes all objectives are minimized unless specified by this argument.  `epsilons` specifies the resolution of solutions for each objective.  OpenMORDM automatically ignores solutions whose differences are less than the specified resolution.  This avoids enumerating a potentially infinite number of solutions.  Larger epsilons will result in fewer solutions, and vice versa.
 
