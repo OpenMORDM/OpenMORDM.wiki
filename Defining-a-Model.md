@@ -97,9 +97,7 @@ Models are connected to OpenMORDM using the `define.problem` function.  To see t
         maximize=c("Economic Benefit", "Inertia", "Reliability"),
         epsilons=c(0.0001,0.0001,0.000001,0.000001))
 
-The Lake Problem defines 100 inputs, each ranging from 0 to 0.1.  These inputs define pollution control strategies, or the amount of acceptable pollution for a given year.    Please refer to the paper cited above for additional details.
-
-We also include several additional arguments.  `names` provides a list of names for the objectives.  These names are used later when generating plots.  `maximize` indicates which objectives are maximized.  By default, OpenMORDM assumes all objectives are minimized unless specified by this argument.  `epsilons` specifies the resolution of solutions for each objective.  OpenMORDM automatically ignores solutions whose differences are less than the specified resolution.  This avoids enumerating a potentially infinite number of solutions.  Larger epsilons will result in fewer solutions, and vice versa.
+`bounds` specifies the lower and upper bounds of the decisions (or model inputs).  In this exercise, we have 100 decisions (one for each year) ranging from `[0, 0.1]`.  `names` provides a list of names for the objectives.  These names are used later when generating plots.  `maximize` indicates which objectives are maximized.  By default, OpenMORDM assumes all objectives are minimized unless specified by this argument.  `epsilons` specifies the resolution of solutions for each objective.  OpenMORDM automatically ignores solutions whose differences are less than the specified resolution.  This avoids enumerating a potentially infinite number of solutions.  Larger epsilons will result in fewer solutions, and vice versa.
 
 ### Non-R Models
 
