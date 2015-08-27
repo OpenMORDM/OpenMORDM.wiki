@@ -13,7 +13,7 @@ We will discuss the details of each of these below.
 
 ### The Model
 
-OpenMORDM currently supports models in two forms: an R function or a compiled executable.  This tutorial will focus primarily on using an R function.  See the [OpenMORDM Supplemental Materials](https://github.com/dhadka/OpenMORDM/releases/download/1.0/OpenMORDM.Supplemental.Material.Rev2.zip) for an example using a compiled executable.
+OpenMORDM currently supports models in two forms: an R function or an executable program.  This tutorial will focus primarily on using an R function.  See the [OpenMORDM Supplemental Materials](https://github.com/dhadka/OpenMORDM/releases/download/1.0/OpenMORDM.Supplemental.Material.Rev2.zip) for an example using an executable program (compiled from C).
 
 If using an R function, the function should be of the form:
 
@@ -75,7 +75,7 @@ We can test this function by passing in example inputs.  For example, what happe
 
 ### Connecting the Model to OpenMORDM
 
-Models are connected to OpenMORDM using the `define.problem` function.  To see the documentation for this function, run `?define.problem` within R.  The first four arguments to `define.problem` is the function (either an R function or the command line to invoke the compiled executable) and the number of inputs, outputs, and constraints, respectively.
+Models are connected to OpenMORDM using the `define.problem` function.  To see the documentation for this function, run `?define.problem` within R.  The first four arguments to `define.problem` is the function (either an R function or the command line to invoke the executable) and the number of inputs, outputs, and constraints, respectively.
 
     library(OpenMORDM)
 
