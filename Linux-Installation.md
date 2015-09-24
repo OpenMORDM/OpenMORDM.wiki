@@ -31,10 +31,10 @@ This page details the steps required to install OpenMORDM on Linux.  These instr
 
 3. Install OpenMORDM and its dependencies:
   * `library(devtools)`
-  * `install_github("dhadka/rdyncall")`
-  * `install_github("dhadka/shinyRGL")`
-  * `install_github("dhadka/OpenMORDM")`
-  * `install_github("dhadka/rgl@working")`
+  * `install_github("OpenMORDM/rdyncall")`
+  * `install_github("OpenMORDM/shinyRGL")`
+  * `install_github("OpenMORDM/OpenMORDM")`
+  * `install_github("OpenMORDM/rgl@working")`
 
 ## Test Installation
 
