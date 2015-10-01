@@ -18,7 +18,7 @@ When we optimized the Lake Problem under well-characterized uncertainty, we used
 
 Next, we define many models, one for each of the sampled SOWs.  Within each model, the parameters to our R function, `lake.eval`, are being replaced with the sampled values for each SOW.
 
-    models <- create.uncertainty.models(problem, factors)
+    models <- create.uncertainty.models(problem, SOWS)
 
 Note: these two methods, `sample.lhs` and `create.uncertainty.models`, only work for models written in R.  If your model is not an R function, refer to the example in [the supplemental materials](https://github.com/dhadka/OpenMORDM/releases/download/1.0/OpenMORDM.Supplemental.Material.Rev2.zip).
 
