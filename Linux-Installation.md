@@ -26,10 +26,7 @@ This page details the steps required to install OpenMORDM on Linux.  These instr
 
 1. Start R: `sudo R`
 
-2. Configure R for compiling on Windows
-  * `options(devtools.install.args="--force-biarch")`
-
-3. Install OpenMORDM and its dependencies:
+2. Install OpenMORDM and its dependencies:
   * `library(devtools)`
   * `install_github("OpenMORDM/rdyncall")`
   * `install_github("OpenMORDM/shinyRGL")`
