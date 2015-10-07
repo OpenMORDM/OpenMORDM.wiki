@@ -2,7 +2,7 @@ In the previous section, we optimized the Lake Problem under well-characterized 
 
 In MORDM, we can model deep uncertainty by defining additional distributions on the model parameters.  For the Lake Problem, we identify five deeply-uncertain variables: `b`, `q`, `mean`, `sigma`, and `delta`.  `b` and `q` correspond to the removal of pollution from the lake due to natural processes, `mean` and `sigma` control the inflow of naturally-occurring pollution into the lake, and `delta` is our discounting factor.
 
-    param_names <- c("b", "q", "mean", "sigma", "delta")
+    param_names <- c("b", "q", "mean", "stdev", "delta")
     baseline_SOW <- c(0.42, 2, 0.02, 0.0017, 0.98)
 
 When we optimized the Lake Problem under well-characterized uncertainty, we used baseline values for these five parameters.  If it turns out our baseline values were incorrect in the future, then our predictions based on the model will be incorrect.  For the Lake Problem, this means we may end up over-polluting the lake and rendering it inhospitable.  We would like to provide better advice, and therefore want to determine how robust our pollution control strategy is to such uncertainties.  To do so, we will define lower and upper bounds based on what is feasible and generate 1000 hypothetical futures, called states of the world (SOWs), within these new bounds.  These hypothetical states of the world may not actually occur in reality, but we can attempt to find pollution control strategies that work well across all of these states of the world.  If we can do so, then our policy will be robust regardless of the future conditions.
@@ -12,8 +12,8 @@ When we optimized the Lake Problem under well-characterized uncertainty, we used
     SOWS <- sample.lhs(nsamples,
                        b=c(0.1, 0.45),
                        q=c(2, 4.5),
-                       mu=c(0.01, 0.05),
-                       sigma=c(0.001, 0.005),
+                       mean=c(0.01, 0.05),
+                       stdev=c(0.001, 0.005),
                        delta=c(0.93, 0.99))
 
 Next, we define many models, one for each of the sampled SOWs.  Within each model, the parameters to our R function, `lake.eval`, are being replaced with the sampled values for each SOW.
