@@ -1,6 +1,6 @@
 In the previous section, we optimized the Lake Problem under well-characterized uncertainty.  That is to say we were able to make an educated guess or reasonably estimate the model parameters.  In many situations, estimating the model parameters is not possible.  This is called "deep uncertainty".
 
-In MORDM, we can model deep uncertainty by defining additional distributions on the model parameters.  For the Lake Problem, we identify five deeply-uncertain variables: `b`, `q`, `mean`, `sigma`, and `delta`.  `b` and `q` correspond to the removal of pollution from the lake due to natural processes, `mean` and `sigma` control the inflow of naturally-occurring pollution into the lake, and `delta` is our discounting factor.
+In MORDM, we can model deep uncertainty by defining additional distributions on the model parameters.  For the Lake Problem, we identify five deeply-uncertain variables: `b`, `q`, `mean`, `stdev`, and `delta`.  `b` and `q` correspond to the removal of pollution from the lake due to natural processes, `mean` and `stdev` control the inflow of naturally-occurring pollution into the lake, and `delta` is our discounting factor.
 
     param_names <- c("b", "q", "mean", "stdev", "delta")
     baseline_SOW <- c(0.42, 2, 0.02, 0.0017, 0.98)
