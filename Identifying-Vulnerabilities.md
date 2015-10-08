@@ -8,7 +8,7 @@ Even though we identified that this design is robust to deep uncertainty, it sti
 
 The Patient Rule Induction Method (PRIM) is a data mining technique (sometimes referred to as "bump hunting") for finding regions in high-dimensional space where a response variable has a predominantly high (or low) value.  PRIM works by iteratively "peeling", or removing, a small portion of the samples with the lowest (or highest) response value.  For this example, we want to determine what causes poor reliability (e.g., a high likelihood of overpolluting the lake).  Therefore, we will use PRIM to identify the region(s) where the mean reliability is minimal.
 
-    analyze.prim(factors, selected.point$objs[,"Reliability"], threshold.type=-1)
+    analyze.prim(SOWS, selected.point$objs[,"Reliability"], threshold.type=-1)
 
 The resulting PRIM box is shown below:
 
@@ -20,7 +20,7 @@ Each uncertainty parameter is shown as a vertical bar and the red region indicat
 
 Classification and Regression Trees (CART) recursively partition the samples within a dataset.  When using CART for classification, the dataset is partitioned to predict the sample category.  Here, we will assign two categories, `Success` and `Failure`, and use CART to determine the rules partitioning these two categories.
 
-    analyze.cart(factors, ifelse(samples[[design_id]]$objs[,"Reliability"]<1,
+    analyze.cart(SOWS, ifelse(samples[[design_id]]$objs[,"Reliability"]<1,
         "Failure", "Success"))
 
 ![CART](https://github.com/dhadka/OpenMORDM/blob/wiki_images/images/cart2.png)
