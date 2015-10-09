@@ -22,6 +22,8 @@ This page details the steps required to install OpenMORDM on Mac OS X.
   * `install_github("OpenMORDM/OpenMORDM")`
   * `install_github("OpenMORDM/rgl@working")`
 
+Note: the last command to `install_github("OpenMORDM/rgl@working")` may fail on Macs.  This is ok, but may lack some functionality with the 3D plots.
+
 ## Test Installation
 
 1. Within R, run
