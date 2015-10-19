@@ -13,6 +13,6 @@ OpenMORDM is an open source implementation of MORDM.  It provides the tools nece
 
 For a more in-depth discussion of OpenMORDM, please refer to the following journal article:
 
-> Hadka, D., J. Herman, P. Reed, and K. Keller.  "An Open Source Framework for Many-Objective Robust Decision Making."  Accepted to Environmental Modelling & Software.  DOI: 10.1016/j.envsoft.2015.07.014
+> Hadka, D., Herman, J., Reed, P.M., Keller, K. An Open Source Framework for Many-Objective Robust Decision Making. Environmental Modelling & Software, 74:114-129, 2015. DOI:10.1016/j.envsoft.2015.07.014. [(View Online)](http://www.sciencedirect.com/science/article/pii/S1364815215300190)
 
 **Next: [Defining a Model](Defining a Model)**
