@@ -28,4 +28,11 @@ OpenMORDM provides the `borg.optimize` method for optimizing a model with the Bo
 
 OpenMORDM uses the `gdata` library to load Excel documents.  Windows users should follow [these instructions](https://cran.r-project.org/web/packages/gdata/INSTALL) for installing `gdata`.  Linux and Mac OS users should first install Perl, then run `install.packages("gdata")` within R.
 
+## Mobile Support
+
+The Web Visualization Toolkit provided by OpenMORDM has experimental support for mobile (touch) devices.  This allows someone to interact with the 3D plots on their mobile device.  To enable this feature, run the following within R:
+
+    library(devtools)
+    install_github("OpenMORDM/rgl@mobile")
+
 **Next: [Multiobjective Robust Decision Making](Multiobjective Robust Decision Making)**
