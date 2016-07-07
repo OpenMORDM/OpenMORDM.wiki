@@ -20,7 +20,7 @@ This page details the steps required to install OpenMORDM on Windows.
   * When selecting the tools to install, ensure `gcc` and `make` are selected
 
 6. Add MinGW and MSYS to your PATH environment variable
-  * Follow the instructions for (3) for modifying the environment variable
+  * Follow the instructions from (3) for modifying the environment variable
   * The paths are typically `C:\MinGW\bin` and `C:\MinGW\msys\1.0\bin`
 
 7. Install devtools and rgl
@@ -49,5 +49,9 @@ This page details the steps required to install OpenMORDM on Windows.
   * `explore(iris)`
 
 2. Your default web browser should appear (or a new tab opened) showing the OpenMORDM Web Visualization toolkit.  If you can see the OpenMORDM web page with a 3D scatter plot, then OpenMORDM was installed successfully.
+
+## Troubleshooting
+
+If you see the message `"there is no package called 'ABC'"` when installing any of the libraries, run the command `install.packages("ABC")` to install the missing package.  Then, re-run the installation command that failed.
 
 **Next: [Installing Optional Features](Installing Optional Features)**
